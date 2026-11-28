@@ -1,5 +1,6 @@
 import tkinter as tk
 from programatic_x.typed_dict.RegionSpanSize import RegionSpanSize
+from time import sleep
 
 class ScreenHint:
     @staticmethod
@@ -27,3 +28,9 @@ class ScreenHint:
 
         overlay.after(200, overlay.destroy)
         overlay.mainloop()
+
+    @staticmethod
+    def blinkRegion(region: RegionSpanSize) -> None:
+        for _ in range(4):
+            ScreenHint.showRectangularRegion(region)
+            sleep(0.2)
