@@ -1,9 +1,10 @@
 import tkinter as tk
+from programatic_x.typed_dict.RegionSpanSize import RegionSpanSize
 
 class ScreenHint:
     @staticmethod
-    def showCaptureRegion(region: tuple[int, int, int, int]) -> None:
-        left, top, width, height = region
+    def showRectangularRegion(region: RegionSpanSize) -> None:
+        left, top, width, height = region["left"], region["top"], region["width"], region["height"]
         transparent_color = "#010203"
         overlay = tk.Tk()
         overlay.overrideredirect(True)
