@@ -6,7 +6,9 @@ dependencies = [
     "pillow",
     "opencv-python",
     "pynput",
-    "numpy"
+    "numpy",
+    "mss",
+    "pytesseract"
 ]
 
 [tool.setuptools.packages.find]
