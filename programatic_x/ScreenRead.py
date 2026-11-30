@@ -20,7 +20,7 @@ class ScreenRead:
         
         with mss.mss() as sct:           
             screen_hint = ScreenHint()
-            screen_hint.blinkRegion(regionSpanSize)
+            screen_hint.showRectangularRegion(regionSpanSize)
             
             left, top, width, height = \
                 regionSpanSize["left"], regionSpanSize["top"], regionSpanSize["width"], regionSpanSize["height"]
