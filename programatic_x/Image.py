@@ -5,6 +5,7 @@ import numpy as np
 from typing import List
 from programatic_x.named_tuples.Coordinate import Coordinate
 from programatic_x.named_tuples.XYsize import XYsize
+from typing import Self
 
 class Image:
     centers: List[Coordinate]
@@ -31,7 +32,7 @@ class Image:
         confidence: float = 0.9,
         package_path: str = "programatic_x",
         relative_path: str = "assets"
-    ) -> Image:
+    ) -> Self:
         screenshot = pyautogui.screenshot()
         screen = cv2.cvtColor(np.array(screenshot), cv2.COLOR_RGB2BGR)
         

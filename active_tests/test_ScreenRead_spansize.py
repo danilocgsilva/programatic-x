@@ -1,5 +1,6 @@
 import argparse
 from programatic_x.ScreenRead import ScreenRead
+from programatic_x.ScreenHint import ScreenHint
 from programatic_x.typed_dict.RegionSpanSize import RegionSpanSize
 
 def parse_arguments():
@@ -30,6 +31,6 @@ if __name__ == "__main__":
         width=width,
         height=height
     )
-    print(regionSpanSize)
+    ScreenHint.blinkRegion(regionSpanSize)
     string_read = screen_read.readByRegionSpanSize(regionSpanSize, language)
     print(string_read)
