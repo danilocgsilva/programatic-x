@@ -15,7 +15,7 @@ class ScreenRead:
         
         return self.readByRegionSpanSize(region_dict, lang)
     
-    def readByRegionSpanSize(self, regionSpanSize: RegionSpanSize, lang="eng", scale=1):
+    def readByRegionSpanSize(self, regionSpanSize: RegionSpanSize, lang="eng", scale=4):
         pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
         
         with mss.mss() as sct:           
