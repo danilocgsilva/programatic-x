@@ -13,7 +13,9 @@ class LinuxWaylandLongType(LontTypeInterface):
 
         if not shift_enter:
             subprocess.run(
-                ['ydotool', 'type', '--key-delay', str(milliseconds), '--', text_to_type],
+                ['ydotool', 'type', '--key-delay', str(milliseconds), '--file', '-'],
+                input=text_to_type,
+                text=True,
                 check=True,
             )
             return
@@ -21,10 +23,9 @@ class LinuxWaylandLongType(LontTypeInterface):
         for segment in text_to_type.split('\n'):
             if segment:
                 subprocess.run(
-                    ['ydotool', 'type', '--key-delay', str(milliseconds), '--', segment],
+                    ['ydotool', 'type', '--key-delay', str(milliseconds), '--file', '-'],
+                    input=segment,
+                    text=True,
                     check=True,
                 )
-            subprocess.run(
-                ['ydotool', 'key', '42:1', '28:1', '28:0', '42:0'],
-                check=True,
-            )
+            subprocess.run(['ydotool', 'key', 'shift+Return'], check=True)
