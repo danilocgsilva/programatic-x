@@ -1,8 +1,14 @@
 from programatic_x.factory.LongTypeFactory import LongTypeFactory
 from time import sleep
 
+def countdown(seconds):
+    for i in range(seconds, 0, -1):
+        print(i)
+        sleep(1)
+
 long_type = LongTypeFactory.create()
-sleep(3)
+
+countdown(5)
 
 text_with_specials = r'''Non-English: 哈あµø∫
 
