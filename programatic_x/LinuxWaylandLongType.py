@@ -16,12 +16,12 @@ class LinuxWaylandLongType(LontTypeInterface):
         for s in text_to_type:
             if shift_enter and s == '\n':
                 subprocess.run(
-                    ['ydotool', 'key', '42:1', '28:1', '28:0', '42:0'],
+                    ['ydotool', 'key', '--key-delay', str(delay_ms), '42:1', '28:1', '28:0', '42:0'],
                     check=True,
                 )
             else:
                 subprocess.run(
-                    ['ydotool', 'type', '--key-delay', str(delay_ms), '--', s],
+                    ['ydotool', 'type', '--key-delay', '0', '--', s],
                     check=True,
                 )
             sleep(delay_ms / 1000)
