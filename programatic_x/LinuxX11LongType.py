@@ -3,7 +3,7 @@ from time import sleep
 from programatic_x.interfaces.LontTypeInterface import LontTypeInterface
 
 
-class LinuxLongType(LontTypeInterface):
+class LinuxX11LongType(LontTypeInterface):
     def type(
         self,
         text_to_type: str,
@@ -17,6 +17,11 @@ class LinuxLongType(LontTypeInterface):
             if shift_enter and s == '\n':
                 subprocess.run(
                     ['xdotool', 'key', '--clearmodifiers', 'shift+Return'],
+                    check=True,
+                )
+            elif ord(s) > 127:
+                subprocess.run(
+                    ['xdotool', 'key', '--clearmodifiers', f'U{ord(s):04X}'],
                     check=True,
                 )
             else:
