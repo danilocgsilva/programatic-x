@@ -28,4 +28,4 @@ class LinuxWaylandLongType(LontTypeInterface):
                     text=True,
                     check=True,
                 )
-            subprocess.run(['ydotool', 'key', 'shift+Return'], check=True)
+            subprocess.run(['ydotool', 'key', '42:1', '28:1', '28:0', '42:0'], stdin=subprocess.DEVNULL, check=True)
