@@ -1,7 +1,7 @@
-from programatic_x.LongType import LongType
+from programatic_x.factory.LongTypeFactory import LongTypeFactory
 from time import sleep
 
-long_type = LongType()
+long_type = LongTypeFactory.create()
 sleep(3)
 
 text_with_specials = r'''Non-English: 哈あµø∫

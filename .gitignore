@@ -6,3 +6,6 @@ programatic_x/factory/__pycache__/*
 programatic_x/interfaces/__pycache__/*
 programatic_x/exceptions/__pycache__/*
 tests/__pycache__/*
+programatic_x/named_tuples/__pycache__/XYsize.cpython-312.pyc
+.gitignore
+programatic_x/named_tuples/__pycache__/Coordinate.cpython-312.pyc
